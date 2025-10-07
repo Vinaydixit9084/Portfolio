@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vinay Dixit — Portfolio</title>
+  <meta name="description" content="Portfolio of Vinay Dixit — Data Science & Analytics. Projects, skills, experience, and education." />
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0f172a;     /* slate-900 */
+      --muted:#64748b;    /* slate-500 */
+      --primary:#2563eb;  /* blue-600 */
+      --border:#e5e7eb;   /* gray-200 */
+      --radius:14px;
+      --container:1100px;
+    }
+    /* Reset-ish */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans","Apple Color Emoji","Segoe UI Emoji";
+      line-height:1.6;
+      color:var(--text);
+      background:var(--bg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    img{max-width:100%;display:block}
+    a{color:var(--primary);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .sr-only{
+      position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+    }
+    .container{max-width:var(--container);margin-inline:auto;padding-inline:1rem}
+    .chip{display:inline-block;padding:.375rem .625rem;border:1px solid var(--border);border-radius:999px;font-size:.875rem;color:var(--text);background:transparent}
+    .muted{color:var(--muted)}
+    .card{
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:1.25rem;
+      background:#fff;
+    }
+    .btn{
+      display:inline-flex;align-items:center;gap:.5rem;
+      padding:.65rem 1rem;border-radius:10px;border:1px solid var(--border);
+      color:var(--text);background:#fff;text-decoration:none;font-weight:600;
+    }
+    .btn:hover{background:#f8fafc;text-decoration:none}
+    .btn-primary{
+      border-color:var(--primary);
+      background:var(--primary);
+      color:var(--bg); /* white text from bg token */
+    }
+    .btn-primary:hover{filter:brightness(0.95)}
+    .btn-ghost{background:transparent;border-color:var(--border);color:var(--text)}
+    .section-title{
+      font-size:clamp(1.25rem,1.1rem + 1.2vw,1.75rem);
+      margin:0 0 .25rem;
+    }
+    .section-sub{margin:.125rem 0 1.25rem;color:var(--muted)}
+    /* Header */
+    .skip{position:absolute;left:-9999px;top:-9999px}
+    .skip:focus{left:1rem;top:1rem;z-index:1000;background:#fff;border:1px solid var(--primary);padding:.5rem .75rem;border-radius:.5rem}
+    header{
+      position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);
+      backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--border);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:.75rem 1rem;gap:.75rem;
+    }
+    .brand{display:flex;flex-direction:column}
+    .brand h1{font-size:1.125rem;line-height:1.2;margin:0}
+    .brand p{margin:0;color:var(--muted);font-size:.9rem}
+    nav ul{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+    nav a{display:inline-block;padding:.5rem .75rem;border-radius:8px;color:var(--text)}
+    nav a:hover{background:#f8fafc;text-decoration:none}
+    /* Hero */
+    .hero{padding:2.25rem 0}
+    .hero-wrap{display:grid;gap:1rem;align-items:center}
+    .title{
+      font-size:clamp(1.5rem,1.1rem + 2.2vw,2.5rem);
+      line-height:1.2;margin:0 0 .25rem;
+    }
+    .kicker{display:inline-block;font-weight:700;letter-spacing:.03em;color:var(--primary);margin-bottom:.25rem}
+    .lead{font-size:1.05rem;color:var(--muted);max-width:65ch;margin:0}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+    .meta{
+      display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.75rem;color:var(--muted);font-size:.95rem;
+    }
+    .meta a{color:inherit}
+    /* Sections */
+    section{padding:1rem 0}
+    section + section{padding-top:1.25rem}
+    /* Skills */
+    .skills-grid{display:grid;gap:1rem}
+    .skills-group h3{margin:.25rem 0 .5rem;font-size:1rem;color:var(--text)}
+    .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+    /* Experience */
+    .timeline{position:relative;margin-left:.5rem}
+    .timeline::before{
+      content:"";position:absolute;left:10px;top:.3rem;bottom:.3rem;width:2px;background:var(--border);
+    }
+    .entry{
+      position:relative;padding-left:2rem;margin-bottom:1rem;
+    }
+    .entry::before{
+      content:"";position:absolute;left:3px;top:.45rem;width:14px;height:14px;border-radius:50%;
+      background:var(--primary);
+    }
+    .entry h3{margin:.125rem 0 0;font-size:1rem}
+    .entry .when{color:var(--muted);font-size:.9rem;margin:.125rem 0 .5rem}
+    .bullets{margin:.25rem 0 0 0.25rem;padding-left:1.1rem}
+    .bullets li{margin:.35rem 0}
+    /* Projects */
+    .projects{display:grid;gap:1rem}
+    /* Education & Certificates */
+    .list{display:grid;gap:1rem}
+    .edu-item h4,.cert-item h4{margin:.1rem 0}
+    .pill{display:inline-block;background:#f8fafc;border:1px solid var(--border);color:var(--muted);padding:.25rem .5rem;border-radius:999px;font-size:.8rem}
+    /* Footer */
+    footer{border-top:1px solid var(--border);padding:1.25rem 0;color:var(--muted);font-size:.95rem;margin-top:1rem}
+    /* Responsive */
+    @media (min-width:768px){
+      .hero{padding:3rem 0}
+      .hero-wrap{grid-template-columns:1.3fr .7fr}
+      .skills-grid{grid-template-columns:repeat(2,1fr)}
+      .projects{grid-template-columns:repeat(3,1fr)}
+      .list{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+
+  <header role="banner">
+    <div class="container nav" aria-label="Primary">
+      <div class="brand">
+        <h1>Vinay Dixit</h1>
+        <p>Data Science & Analytics</p>
+      </div>
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#certificates">Certificates</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div>
+          <span class="kicker">Portfolio</span>
+          <h2 class="title">Hi, I’m Vinay — I turn data into decisions and build ML solutions that ship.</h2>
+          <p class="lead">
+            Data Science Intern with hands‑on experience across data collection, feature engineering, model selection, and
+            stakeholder communication. Proven impact: process efficiency, actionable insights, and high‑accuracy predictive models.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:vinaydixit7011@gmail.com" aria-label="Email Vinay">Email me</a>
+            <a class="btn btn-ghost" href="https://github.com/Vinaydixit9084" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="btn btn-ghost" href="https://linkedin.com/in/vinaydixit208" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a class="btn" href="tel:+917703896006">+91 7703896006</a>
+          </div>
+          <div class="meta" aria-label="Quick details">
+            <span>Kasganj & Greater Noida, India</span>
+            <span>&middot;</span>
+            <span><strong>BCA</strong>, 2022–2025</span>
+          </div>
+        </div>
+        <aside class="card" aria-label="At a glance">
+          <h3 class="section-title">Highlights</h3>
+          <ul class="bullets">
+            <li>Streamlined data processes, cutting time by 20% and boosting productivity by 15%.</li>
+            <li>Delivered 15+ reports and insights to stakeholders for data‑driven decisions.</li>
+            <li>Collaborated across 3+ teams to align scope with business objectives.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title" class="container">
+      <h2 class="section-title" id="skills-title">Skills</h2>
+      <p class="section-sub">Practical tools and technologies I use to explore data, build models, and present insights.</p>
+
+      <div class="skills-grid">
+        <div class="card skills-group">
+          <h3>Languages</h3>
+          <div class="chips" role="list">
+            <span class="chip" role="listitem">HTML</span>
+            <span class="chip" role="listitem">CSS</span>
+            <span class="chip" role="listitem">Bootstrap</span>
+            <span class="chip" role="listitem">Python</span>
+            <span class="chip" role="listitem">SQL</span>
+          </div>
+        </div>
+        <div class="card skills-group">
+          <h3>Frameworks & Libraries</h3>
+          <div class="chips" role="list">
+            <span class="chip" role="listitem">Pandas</span>
+            <span class="chip" role="listitem">NumPy</span>
+            <span class="chip" role="listitem">Scikit‑Learn</span>
+            <span class="chip" role="listitem">Matplotlib</span>
+          </div>
+        </div>
+        <div class="card skills-group">
+          <h3>Tools</h3>
+          <div class="chips" role="list">
+            <span class="chip" role="listitem">Photoshop</span>
+            <span class="chip" role="listitem">Power BI</span>
+            <span class="chip" role="listitem">Excel</span>
+            <span class="chip" role="listitem">PowerPoint</span>
+            <span class="chip" role="listitem">MySQL</span>
+          </div>
+        </div>
+        <div class="card skills-group">
+          <h3>Platforms</h3>
+          <div class="chips" role="list">
+            <span class="chip" role="listitem">PyCharm</span>
+            <span class="chip" role="listitem">Jupyter Notebook</span>
+            <span class="chip" role="listitem">VS Code</span>
+          </div>
+        </div>
+        <div class="card skills-group">
+          <h3>Soft Skills</h3>
+          <div class="chips" role="list">
+            <span class="chip" role="listitem">Rapport Building</span>
+            <span class="chip" role="listitem">People Management</span>
+            <span class="chip" role="listitem">Communication</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="exp-title" class="container">
+      <h2 class="section-title" id="exp-title">Experience</h2>
+      <p class="section-sub">Where I’ve applied data science to real problems.</p>
+
+      <div class="timeline" aria-label="Timeline">
+        <article class="entry card">
+          <h3>Data Science Intern</h3>
+          <p class="when">December 2023 – January 2024</p>
+          <ul class="bullets">
+            <li>Streamlined data collection and reporting, reducing processing time by 20% and enhancing team efficiency.</li>
+            <li>Implemented automation and process improvements, increasing productivity by 15%.</li>
+            <li>Collaborated with 3+ cross‑functional teams to gather requirements and align project scope to objectives.</li>
+            <li>Produced 15+ reports and presentations to communicate insights and drive actions with stakeholders.</li>
+            <li>Conducted market research to identify 10+ key trends informing strategic decision‑making.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title" class="container">
+      <h2 class="section-title" id="projects-title">Projects</h2>
+      <p class="section-sub">Selected work demonstrating model development, experimentation, and measurable outcomes.</p>
+
+      <div class="projects">
+        <article class="card" aria-labelledby="proj-student">
+          <h3 id="proj-student">Student Performance Prediction</h3>
+          <p class="muted">December 2023 – February 2024</p>
+          <ul class="bullets">
+            <li>Achieved 96% accuracy forecasting academic performance with a deployed machine learning model.</li>
+            <li>Improved data quality by 33% via handling missing values and encoding categorical variables.</li>
+            <li>Ran experiments across classification and regression algorithms to select the best approach.</li>
+            <li>Identified key factors driving outcomes through thorough feature analysis.</li>
+          </ul>
+          <span class="pill">ML · Classification/Regression</span>
+        </article>
+
+        <article class="card" aria-labelledby="proj-ccfd">
+          <h3 id="proj-ccfd">Credit Card Fraud Detection</h3>
+          <p class="muted">September 2023 – October 2023</p>
+          <ul class="bullets">
+            <li>Built and tuned a logistic regression model with 87% accuracy for fraud prediction.</li>
+            <li>Reduced false positives by 16% through feature engineering and hyperparameter tuning.</li>
+            <li>Applied under‑sampling and ensemble techniques to address class imbalance, improving performance by 15%.</li>
+            <li>Optimized model efficiency by 23% with a 6% accuracy gain.</li>
+          </ul>
+          <span class="pill">ML · Imbalanced Data</span>
+        </article>
+
+        <article class="card" aria-labelledby="proj-heart">
+          <h3 id="proj-heart">Heart Disease Prediction</h3>
+          <p class="muted">July 2023 – August 2023</p>
+          <ul class="bullets">
+            <li>Orchestrated a logistic model with 91% accuracy, surpassing industry benchmarks.</li>
+            <li>Implemented HIPAA‑aligned encryption across solutions, decreasing incidents by 40%.</li>
+            <li>Advanced ethical data practices and patient privacy while delivering data‑driven outcomes.</li>
+            <li>Improved healthcare outcomes by 26% via accurate prediction.</li>
+          </ul>
+          <span class="pill">ML · Healthcare</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" aria-labelledby="edu-title" class="container">
+      <h2 class="section-title" id="edu-title">Education</h2>
+      <div class="list">
+        <article class="card edu-item">
+          <h4>PIIT Greater Noida — Bachelor of Computer Application</h4>
+          <p class="muted">Greater Noida, India · July 2022 – July 2025</p>
+          <p><strong>Percentage:</strong> 73</p>
+        </article>
+        <article class="card edu-item">
+          <h4>NRSD SVM Inter College — Intermediate</h4>
+          <p class="muted">Kasganj, India · July 2020 – July 2021</p>
+          <p><strong>Percentage:</strong> 79.4</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="certificates" aria-labelledby="cert-title" class="container">
+      <h2 class="section-title" id="cert-title">Certificates</h2>
+      <div class="list">
+        <article class="card cert-item">
+          <h4>Programming in Python — HackerRank</h4>
+          <p class="muted">December 2024</p>
+          <ul class="bullets">
+            <li>Mastered Python syntax with control flow, loops, functions, and data structures.</li>
+            <li>Built proficiency in procedural programming paradigms and logical concepts.</li>
+          </ul>
+        </article>
+        <article class="card cert-item">
+          <h4>SQL — HackerRank</h4>
+          <p class="muted">December 2024</p>
+          <ul class="bullets">
+            <li>Learned data ecosystem fundamentals including ETL and big‑data basics.</li>
+            <li>Mastered data gathering, identification, and cleaning for analysis readiness.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title" class="container">
+      <h2 class="section-title" id="contact-title">Contact</h2>
+      <p class="section-sub">I’m open to internships and entry‑level data roles. Let’s talk.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:vinaydixit7011@gmail.com">vinaydixit7011@gmail.com</a>
+        <a class="btn" href="tel:+917703896006">+91 7703896006</a>
+        <a class="btn btn-ghost" href="https://github.com/Vinaydixit9084" target="_blank" rel="noreferrer">github.com/Vinaydixit9084</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/vinaydixit208" target="_blank" rel="noreferrer">linkedin.com/in/vinaydixit208</a>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <p>&copy; <span aria-hidden="true">2025</span> Vinay Dixit. Built with semantic HTML and CSS. Last updated Oct 2025.</p>
+    </div>
+  </footer>
+</body>
+</html>
